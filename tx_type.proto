@@ -1,0 +1,23 @@
+syntax = "proto3";
+
+package cosmos.minakeys;
+
+import "gogoproto/gogo.proto";
+
+option go_package = "github.com/node101-io/pulsar/cosmos/x/minakeys/types";
+
+// TxType defines the type of transaction for signature verification
+enum TxType {
+  option (gogoproto.goproto_enum_prefix) = false;
+  
+  // Default Cosmos SDK transaction
+  COSMOS_TX = 0;
+  
+  // Mina wallet transaction
+  MINA_TX = 1;
+}
+
+// TxTypeExtension is used as extension option to specify transaction type
+message TxTypeExtension {
+  TxType tx_type = 1;
+} 
